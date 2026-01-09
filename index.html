@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Info Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #000;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 16px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            background-color: #fff;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #000;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #999;
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+            cursor: pointer;
+        }
+
+        input[type="number"] {
+            appearance: none;
+            -moz-appearance: textfield;
+        }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .gender-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .gender-option {
+            flex: 1;
+            position: relative;
+        }
+
+        .gender-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .gender-option label {
+            display: block;
+            padding: 12px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 0;
+            transition: all 0.2s;
+            font-weight: 400;
+        }
+
+        .gender-option input[type="radio"]:checked + label {
+            background-color: #000;
+            color: white;
+            border-color: #000;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px 24px;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            border: none;
+        }
+
+        .btn-reset {
+            background-color: white;
+            color: #000;
+            border: 1px solid #e0e0e0;
+        }
+
+        .btn-reset:hover {
+            background-color: #f5f5f5;
+        }
+
+        .btn-submit {
+            background-color: #000;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: #333;
+        }
+
+        .error-message {
+            color: #d32f2f;
+            font-size: 14px;
+            margin-top: 16px;
+            padding: 12px;
+            background-color: #ffebee;
+            border-radius: 6px;
+            display: none;
+        }
+
+        .result-table {
+            margin-top: 40px;
+            display: none;
+        }
+
+        .result-table h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background-color: #f5f5f5;
+            font-weight: 600;
+            color: #333;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Tablet styles */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 24px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 24px;
+            }
+        }
+
+        /* Mobile styles */
+        @media (max-width: 480px) {
+            body {
+                padding: 0;
+            }
+
+            .container {
+                padding: 24px 16px;
+                border-radius: 0;
+                box-shadow: none;
+                min-height: 100vh;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .gender-group {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .button-group {
+                margin-top: 32px;
+            }
+
+            button {
+                padding: 12px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Personal Info</h1>
+        <p class="subtitle">Update your personal details here</p>
+
+        <div id="form-container">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" placeholder="Your name">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Your email address">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" placeholder="Your age">
+                </div>
+
+                <div class="form-group">
+                    <label for="telephone">Phone no.</label>
+                    <input type="tel" id="telephone" placeholder="Your phone no.">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="country">Country</label>
+                <select id="country">
+                    <option value="">Your country</option>
+                    <option value="India">India</option>
+                    <option value="USA">USA</option>
+                    <option value="Japan">Japan</option>
+                    <option value="China">China</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Gender</label>
+                <div class="gender-group">
+                    <div class="gender-option">
+                        <input type="radio" id="male" name="gender" value="Male">
+                        <label for="male">Male</label>
+                    </div>
+                    <div class="gender-option">
+                        <input type="radio" id="female" name="gender" value="Female">
+                        <label for="female">Female</label>
+                    </div>
+                    <div class="gender-option">
+                        <input type="radio" id="other" name="gender" value="Other">
+                        <label for="other">Other</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="tech-stack">Tech Stack</label>
+                <select id="tech-stack" multiple size="1">
+                    <option value="">Your tech stack</option>
+                    <option value="HTML">HTML</option>
+                    <option value="CSS">CSS</option>
+                    <option value="JS">JS</option>
+                    <option value="React">React</option>
+                    <option value="React Native">React Native</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Address</label>
+                <textarea id="address" placeholder="Your address"></textarea>
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn-reset" onclick="resetForm()">Reset</button>
+                <button type="button" class="btn-submit" onclick="submitForm()">Submit</button>
+            </div>
+        </div>
+
+        <div id="error-message" class="error-message"></div>
+
+        <div id="result" class="result-table"></div>
+    </div>
+
+    <script>
+        function resetForm() {
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('age').value = '';
+            document.getElementById('telephone').value = '';
+            document.getElementById('country').value = '';
+            document.getElementById('address').value = '';
+            
+            var genderRadios = document.getElementsByName('gender');
+            for (var i = 0; i < genderRadios.length; i++) {
+                genderRadios[i].checked = false;
+            }
+            
+            var techSelect = document.getElementById('tech-stack');
+            for (var i = 0; i < techSelect.options.length; i++) {
+                techSelect.options[i].selected = false;
+            }
+            
+            document.getElementById('error-message').style.display = 'none';
+            document.getElementById('error-message').innerHTML = '';
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('result').innerHTML = '';
+        }
+
+        function submitForm() {
+            document.getElementById('error-message').style.display = 'none';
+            document.getElementById('error-message').innerHTML = '';
+            
+            var name = document.getElementById('name').value.trim();
+            var email = document.getElementById('email').value.trim();
+            var age = document.getElementById('age').value.trim();
+            var telephone = document.getElementById('telephone').value.trim();
+            var country = document.getElementById('country').value;
+            var address = document.getElementById('address').value.trim();
+            
+            var genderRadios = document.getElementsByName('gender');
+            var gender = '';
+            for (var i = 0; i < genderRadios.length; i++) {
+                if (genderRadios[i].checked) {
+                    gender = genderRadios[i].value;
+                    break;
+                }
+            }
+            
+            var techSelect = document.getElementById('tech-stack');
+            var techStack = [];
+            for (var i = 0; i < techSelect.options.length; i++) {
+                if (techSelect.options[i].selected && techSelect.options[i].value !== '') {
+                    techStack.push(techSelect.options[i].value);
+                }
+            }
+            
+            if (name === '') {
+                showError('Name is required');
+                return;
+            }
+            
+            if (email === '') {
+                showError('Email Address is required');
+                return;
+            }
+            
+            var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                showError('Please enter a valid email address');
+                return;
+            }
+            
+            if (age === '') {
+                showError('Age is required');
+                return;
+            }
+            
+            if (isNaN(age) || age <= 0) {
+                showError('Age must be a valid positive number');
+                return;
+            }
+            
+            if (telephone === '') {
+                showError('Phone number is required');
+                return;
+            }
+            
+            var phonePattern = /^[0-9+\-() ]+$/;
+            if (!phonePattern.test(telephone)) {
+                showError('Please enter a valid phone number');
+                return;
+            }
+            
+            if (country === '') {
+                showError('Country is required');
+                return;
+            }
+            
+            if (gender === '') {
+                showError('Gender is required');
+                return;
+            }
+            
+            if (techStack.length === 0) {
+                showError('At least one technology must be selected');
+                return;
+            }
+            
+            if (address === '') {
+                showError('Address is required');
+                return;
+            }
+            
+            displayResults(name, email, age, telephone, country, gender, techStack, address);
+        }
+
+        function showError(message) {
+            var errorDiv = document.getElementById('error-message');
+            errorDiv.innerHTML = message;
+            errorDiv.style.display = 'block';
+            document.getElementById('result').style.display = 'none';
+        }
+
+        function displayResults(name, email, age, telephone, country, gender, techStack, address) {
+            var techStackString = techStack.join(', ');
+            
+            var tableHTML = '<h2>Form Data</h2>';
+            tableHTML += '<table>';
+            tableHTML += '<tr><th>Field</th><th>Value</th></tr>';
+            tableHTML += '<tr><td>Name</td><td>' + name + '</td></tr>';
+            tableHTML += '<tr><td>Email Address</td><td>' + email + '</td></tr>';
+            tableHTML += '<tr><td>Age</td><td>' + age + '</td></tr>';
+            tableHTML += '<tr><td>Phone no.</td><td>' + telephone + '</td></tr>';
+            tableHTML += '<tr><td>Country</td><td>' + country + '</td></tr>';
+            tableHTML += '<tr><td>Gender</td><td>' + gender + '</td></tr>';
+            tableHTML += '<tr><td>Tech Stack</td><td>' + techStackString + '</td></tr>';
+            tableHTML += '<tr><td>Address</td><td>' + address.replace(/\n/g, '<br>') + '</td></tr>';
+            tableHTML += '</table>';
+            
+            var resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = tableHTML;
+            resultDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
